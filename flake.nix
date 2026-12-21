@@ -98,18 +98,6 @@
             LIBCLANG_PATH = lib.makeLibraryPath buildInputs;
             LD_LIBRARY_PATH = lib.makeLibraryPath buildInputs;
 
-            installPhaseCommand = ''
-              echo "actually installing contents of $postBuildInstallFromCargoBuildLogOut to $out"
-              mkdir -p $out
-              find "$postBuildInstallFromCargoBuildLogOut" -mindepth 1 -maxdepth 1 | xargs -r mv -t $out
-
-              echo "Copy assets"
-              cp -r crates/client/assets $out/bin
-
-              wrapProgram $out/bin/spr \
-                --set LD_LIBRARY_PATH ${lib.makeLibraryPath buildInputs}
-            '';
-
             meta = {
               licenses = [ lib.licenses.mit ];
               mainProgram = "spr";
