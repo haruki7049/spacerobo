@@ -50,7 +50,7 @@ impl Bullet for Common {
     fn gunfire_sound(commands: &mut Commands, asset_server: &Res<AssetServer>, place: Vec3) {
         commands.spawn((
             Transform::from_translation(place),
-            AudioPlayer::new(asset_server.load("SE/shoot.ogg")),
+            AudioPlayer::new(asset_server.load("embedded://SE/shoot.ogg")),
             PlaybackSettings::ONCE.with_spatial(false),
         ));
     }

@@ -1,12 +1,9 @@
-//! `EmbeddedAssetPlugin` in `ReplaceDefault` mode must serve the game assets through the default
-//! asset source, so that `AssetServer::load("SE/shoot.ogg")` needs no `assets/` directory.
-
 use bevy::{
     asset::io::{AssetSourceId, Reader},
     prelude::*,
     tasks::block_on,
 };
-use bevy_embedded_assets::{EmbeddedAssetPlugin, PluginMode};
+use bevy_embedded_assets::EmbeddedAssetPlugin;
 use std::path::Path;
 
 fn read_default_source(app: &App, path: &str) -> Vec<u8> {
@@ -34,9 +31,7 @@ fn read_default_source(app: &App, path: &str) -> Vec<u8> {
 fn game_assets_are_served_from_the_binary() {
     let mut app = App::new();
     app.add_plugins((
-        EmbeddedAssetPlugin {
-            mode: PluginMode::ReplaceDefault,
-        },
+        EmbeddedAssetPlugin::default(),
         MinimalPlugins,
         AssetPlugin::default(),
     ));

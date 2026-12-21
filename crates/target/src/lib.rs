@@ -30,7 +30,7 @@ impl Target for Common {
             CollisionEventsEnabled,
             Mass(1.0),
             Self,
-            Hp::robo(Some(asset_server.load("SE/kill.ogg"))),
+            Hp::robo(Some(asset_server.load("embedded://SE/kill.ogg"))),
         ));
     }
 }

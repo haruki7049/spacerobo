@@ -38,7 +38,7 @@ impl Player for Common {
                 Mass(5.0),
                 AngularVelocity(Vec3::ZERO),
                 SpatialListener::new(gap),
-                Hp::robo(Some(asset_server.load("SE/kill.ogg"))),
+                Hp::robo(Some(asset_server.load("embedded://SE/kill.ogg"))),
                 Controllable,
                 Common,
             ))
