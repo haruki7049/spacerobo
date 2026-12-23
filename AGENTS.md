@@ -10,7 +10,7 @@ ______________________________________________________________________
 `spacerobo` is a 3D game that simulates a robo moving in space, built with [Bevy](https://bevy.org) and the
 [avian3d](https://github.com/avianphysics/avian) physics engine. The game is not stable yet.
 
-- **Pinned versions**: Rust `1.94.1` (`rust-toolchain.toml`), edition `2024`, `bevy 0.18.1`, `avian3d 0.6.1` (see
+- **Pinned versions**: Rust `1.100.1` (`rust-toolchain.toml`), edition `2024`, `bevy 0.18.1`, `avian3d 0.6.1` (see
   `Cargo.lock`). Bevy changes its API every minor release, so check APIs against these exact versions, never against
   memory of another version. For example, this code base uses `Message`/`MessageWriter` for buffered events and
   `Event` with observers (`On<T>`), not the older `EventWriter` API. See
